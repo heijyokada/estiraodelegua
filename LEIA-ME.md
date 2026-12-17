@@ -7,6 +7,7 @@ Ferramenta de identidade visual da exposição *Boiadeiros na Pista*. É um site
 ```
 index.html            o app
 data.json             biblioteca de grafismos e fontes da marca
+kit-fotos.json       fotos de exemplo das peças padrão (carregadas junto com o data.json)
 foto-padrao.jpg       foto inicial
 saves-iniciais.js     seus saves atuais (logotipos, marca, peças, projeto salvo)
 fonts/                fontes de texto (Lexend, Fraunces, Archivo: todos os pesos, com itálicos)
@@ -31,7 +32,7 @@ Também funciona igual no Netlify, Vercel ou Cloudflare Pages: é só arrastar a
 
 ## Atualizar o app depois
 
-Troque só o `index.html` (e o `data.json`, se mudar). Quem já usa mantém o save. Não troque os nomes das chaves de armazenamento no código (`bnp-*-v32`, `oficina-letreiro-v32`, banco `key-visual-bnp-v32`), senão todo mundo começa do zero.
+Troque o `index.html`, o `data.json` e o `kit-fotos.json` juntos (o app confere a versão e, se um deles estiver velho no cache, recarrega sozinho uma vez). Quem já usa mantém o save. Não troque os nomes das chaves de armazenamento no código (`bnp-*-v32`, `oficina-letreiro-v32`, banco `key-visual-bnp-v32`), senão todo mundo começa do zero.
 O GitHub Pages guarda cache por até 10 minutos: se a mudança não aparecer, recarregue com Ctrl+F5.
 
 ## Atenção
