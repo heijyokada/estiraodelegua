@@ -182,7 +182,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <div class="prev" id="prev"><div><img id="previmg" alt="Imagem exportada"><p>No iPad: toque e segure a imagem e escolha “Salvar imagem”. Toque fora para fechar.</p></div></div>
 <input type="file" id="file" accept="image/*" hidden><input type="file" id="fontfile" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
 <script>
-const BUILD='v42-2026-12-17';
+const BUILD='v44-2026-12-17';
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -224,7 +224,7 @@ function baseState(){const p=PALS['Balsa (documento)'];return{v:2,fmt:'post',pal
  tex:{tipo:'nenhuma',cor:p.tex,op:.35,esc:1,dens:1,motif:'A01',modelo:'Cápsula com rosetas e flor',arranjo:'tijolo',usaFoto:false,blend:'normal'},
  blocks:[],orns:[],sel:null,tab:'Criar'}}
 try{[['bnp-brand-v1','bnp-brand-v32'],['bnp-logos-v1','bnp-logos-v32'],['bnp-marca-alta','bnp-marca-alta']].forEach(function(p){if(p[0]!==p[1]&&localStorage.getItem(p[1])==null&&localStorage.getItem(p[0])!=null)localStorage.setItem(p[1],localStorage.getItem(p[0]))})}catch(e){}
-const APP_V='v42 · cópia de design';let APP_NOVA=false;
+const APP_V='v44 · cópia de design';let APP_NOVA=false;
 try{if(localStorage.getItem('bnp-appv-32')!==APP_V){try{const raw=localStorage.getItem('oficina-letreiro-v32');if(raw&&!localStorage.getItem('bnp-brand-v32')&&!localStorage.getItem('bnp-brand-seed')){try{localStorage.setItem('bnp-backup-estado-32',raw)}catch(e){}const o=JSON.parse(raw),mb=(st,r)=>{const b=st&&st.blocks&&st.blocks.find(q=>q.role==='marca');return b&&(b.cores&&(b.detalhe||b.sombra||b.contorno||true))?b:null};const cand=[];if(o.peca==='assin_v'||o.peca==='assin_h')cand.push([o.eixo,o.peca,mb(o)]);for(const [k,v] of Object.entries(o.mem||{}))if(/\|assin_[vh]$/.test(k))cand.push([k.split('|')[0],k.split('|')[1],mb(v)]);const pick=(pc)=>{const c=cand.filter(x=>x[1]===pc&&x[2]);return (c.find(x=>x[0]==='balsa')||c[0]||[])[2]};const v=pick('assin_v'),h=pick('assin_h');if(v||h)localStorage.setItem('bnp-brand-seed',JSON.stringify({v:v||null,h:h||null}))}}catch(e){}try{const old=localStorage.getItem('oficina-letreiro-v32');if(old)localStorage.setItem('bnp-backup-estado-'+(localStorage.getItem('bnp-appv-32')||'antes').replace(/\W+/g,'_'),old)}catch(e){}localStorage.setItem('bnp-appv-32',APP_V);APP_NOVA=true}}catch(e){}
 document.getElementById('appv').textContent=APP_V;setTimeout(()=>{if(typeof toast!=='function')return;idbGet('continuar').then(L=>{if(APP_NOVA)toast('Versão '+APP_V+' carregada: seu trabalho foi mantido. Projetos salvos intactos.');else if(L&&L.length&&S&&S.peca==='branco'&&!(S.blocks&&S.blocks.length))toast('Seu trabalho anterior está guardado: Arquivo → Continuar de onde parei')})},2500);
 let S;try{S=JSON.parse(localStorage.getItem('oficina-letreiro-v32'))}catch(e){}
@@ -3341,7 +3341,7 @@ const KIT_UG=[{"id":"KF1","n":"assinatura.svg","ts":1797222534396,"th":"data:ima
 // <<KIT>>
 // Padrão de fábrica do eixo "Experiência": as peças finais aprovadas entram no lugar do que o gerador faria.
 // Só vale para a variação 1 e para o formato original da peça; as outras variações e eixos seguem o gerador.
-const KIT_EIXO='experiencia',KIT_EIXOS=['pesquisa','experiencia','pessoas','balsa','obras'],KIT_REV='42';
+const KIT_EIXO='experiencia',KIT_EIXOS=['pesquisa','experiencia','pessoas','balsa','obras'],KIT_REV='44';
 function kitUG(){let novo=false;for(const id of ['KF2','KF4','KF5','KF6','KF7']){const k=UGRAF.findIndex(x=>x.id===id);if(k>=0){UGRAF.splice(k,1);delete G[id];novo=true}}for(const u of [...KIT_UG,...RL_ITEMS]){const i=UGRAF.findIndex(x=>x.id===u.id);if(i<0||UGRAF[i].v!==u.v||UGRAF[i].img!==u.img){const c=JSON.parse(JSON.stringify(u));if(i<0)UGRAF.push(c);else UGRAF[i]=c;ugRegistra(c);novo=true}}if(novo)try{ugGuarda()}catch(e){}}
 const _P={};const KIT_PH={folder:{get s(){return _P.A},ar:1.5003750937734435},folder_v:{get s(){return _P.A},ar:1.5003750937734435},'folder#2':{get s(){return _P.B},ar:1.563721657544957},'folder_v#2':{get s(){return _P.B},ar:1.563721657544957},carrossel:{get s(){return _P.CA},ar:1.6},'carrossel#2':{get s(){return _P.CB},ar:1.6},'bandeirao_p#2':{get s(){return _P.N},ar:0.8168},'bandeirao_p#3':{get s(){return _P.A},ar:1.5003750937734435},'bandeirao_p#4':{get s(){return _P.B},ar:1.563721657544957}};
 const KPS={has:x=>!!x&&Object.values(KIT_PH).some(v=>v.s===x)};
@@ -3509,9 +3509,8 @@ function reguasEstado(eixo,ger){
   st.pal=c.pal;st.bg={modo:'liso',cores:[dk||'#2a1670'],transp:false};
   if(c.tex){st.tex=JSON.parse(JSON.stringify(c.tex));if(eixo==='balsa'){st.tex.tipo='agua';st.tex.op=0.13}if(eixo==='pessoas'){st.tex.tipo='digital';st.tex.op=0.08}st.tex.op=Math.max(+st.tex.op||0,0.08);st.tex.cor=P.letra||'#ffffff'}
   if(t0){const mkT=y=>{const T=JSON.parse(JSON.stringify(t0));T.y=y;T.xp=0;T.wp=100;T.h=5.6;T.cores=Object.assign({},T.cores,eixo==='experiencia'?{c1:P.c1||'#ff3fa4',c2:P.c2||'#ff3fa4',c3:P.letra||'#fbf4e6'}:{c1:'#fff4dc',c2:'#ffe14d',c3:'#fff4dc'});return T};st.tiras=[mkT(3.4),mkT(96.6)]}
-  const sy=eixo==='balsa'?'E14':(((KIT_SIMB[eixo]||{}).E13)||(t0&&t0.c&&t0.c.ponta));if(eixo==='balsa'&&t0){st.tiras.forEach(T=>{T.c.ponta='E14';T.c.miolo='E14'})}if(sy&&G[sy]&&dir==='v'){const ref=(car.orns||[]).find(o=>o.m===sy)||(c.orns||[]).find(o=>o.m===sy);st.orns.push({id:uid(),m:sy,x:77,y:25,s:250,r:0,cores:(eixo==='experiencia'&&ref&&ref.cores)?JSON.parse(JSON.stringify(ref.cores)):(eixo==='balsa'?{c1:'#ffe14d',c2:'#ffe14d',c3:'#ffe14d'}:{c1:'#ffe14d',c2:'#ffe14d',c3:'#ffe14d'})})}}st.sel=null;return st};
- const a=mk('v','post'),b=mk('h','faixa');a.mem=undefined;const lim=x=>{const c=JSON.parse(JSON.stringify({...x,mem:undefined,pr:undefined}));if(c.foto)c.foto.src='';return c};
- const out=mk('v','post');out.pr={i:0,lista:[lim(a),lim(b)]};return out}
+  const sy=eixo==='balsa'?'E14':(((KIT_SIMB[eixo]||{}).E13)||(t0&&t0.c&&t0.c.ponta));if(eixo==='balsa'&&t0){st.tiras.forEach(T=>{T.c.ponta='E14';T.c.miolo='E14'})}if(sy&&G[sy]&&dir==='v'){const ref=(car.orns||[]).find(o=>o.m===sy)||(c.orns||[]).find(o=>o.m===sy);st.orns.push({id:uid(),m:sy,x:77,y:(fmt==='reels'?10:fmt==='quad'?14:25),s:250,r:0,cores:(eixo==='experiencia'&&ref&&ref.cores)?JSON.parse(JSON.stringify(ref.cores)):(eixo==='balsa'?{c1:'#ffe14d',c2:'#ffe14d',c3:'#ffe14d'}:{c1:'#ffe14d',c2:'#ffe14d',c3:'#ffe14d'})})}}st.sel=null;return st};
+ const lim=x=>{const c=JSON.parse(JSON.stringify({...x,mem:undefined,pr:undefined}));if(c.foto)c.foto.src='';return c};const defs=[['v','post','Vertical 4:5'],['h','faixa','Horizontal · banner'],['h','lower','Horizontal 16:9'],['v','reels','Vertical 9:16 · Reels e Stories'],['v','quad','Quadrado 1:1']];let xo=0;const L=defs.map(([d,f,n])=>{const x=mk(d,f);x.mem=undefined;rgFit(x.orns.find(o=>o.m==='RGUA'),f);x.ab={nome:n,x:xo,y:0,man:true};xo+=FORMATS[f][1]+90;return lim(x)});const out=mk('v','post');out.ab={...L[0].ab};out.pr={i:0,lista:L};return out}
 {const __g2=generate;generate=function(eixo,peca,seed,fmtO){if(peca==='reguas')return reguasEstado(eixo,__g2);return __g2(eixo,peca,seed,fmtO)}}
 PECAS.reguas=['Réguas de patrocínio','post'];
 const RG_EDT={"id": "edt5", "role": "texto", "text": "Este projeto foi contemplado pelo Edital de Chamamento Público nº 05/2024 – Seleção de Projetos para Firmar\nTermo de Execução Cultural com Recursos da Política Nacional Aldir Blanc de Fomento às Artes Visuais (PNAB).", "font": "lexend", "lf": [], "ls": [], "caps": false, "size": 15.5, "x": 90, "y": 88.9, "align": "middle", "track": 0, "ws": 0, "peso": 0, "weight": 400, "lh": 1.5, "preench": true, "contorno": false, "detalhe": false, "sombra": true, "cores": {"letra": "#ffffff", "detalhe": "#ff00ff", "sombra": "#2b0a57", "contorno": "#2b0a57"}, "g": {"modo": "nenhuma", "alt": 90, "gap": 14, "c": {"rIni": 1, "rFim": 1, "pontaN": 1, "pontaR": 1, "pontaE": 1, "pontaV": false, "mioloE": 1, "fundo": "", "faixa": "D03", "seq": [], "rep": false, "nrep": 0, "ponta": "", "miolo": "", "linhas": 0, "esc": 1, "gap": 0, "fio": false, "inteira": "", "junto": false, "env": "", "envT": 1, "envF": true, "cel": 1, "medalhao": true, "fecha": true, "mods": 0, "modGap": 0.2}, "cores": {"c1": "#0c6e48", "c2": "#9900ff", "c3": "#fff"}}};
@@ -3582,11 +3581,9 @@ function compUI(k,C){C=comp(C);const nc=m=>m.t!=='canto';const seq=C.seq||[];
  ${rg(k+'.gap',C.gap||0,-0.6,3,'Distância entre os grafismos (− emenda, + separa)',0.02)}<div class="row"><label>Filetes paralelos</label><select data-k="${k}.linhas">${opt({0:'Nenhum',1:'1 em cima e 1 embaixo',2:'2 e 2',3:'3 e 3'},C.linhas)}</select></div>`}
 function panel(){tabs();let h=`<div class="row" style="justify-content:flex-end;margin-top:0"><button class="btn alt" data-act="resettab">↺ Voltar ao padrão desta aba</button></div><p class="note" style="margin-top:0">Dois toques num controle volta só ele ao padrão. Suas mudanças ficam gravadas, mesmo trocando de peça ou eixo.</p>`;const P=$('#pane');
  if(S.tab==='Criar'){h+=`<h3>Eixo narrativo</h3><div class="eixos">${eixosHTML()}</div>
-  ${(()=>{const GRP=[['Começar',['branco']],['Marca',['logos','reguas']],['Redes sociais',['card','whats','capa','story','carrossel','convite','textao','frase']],['Vídeos · formatos com moldura e lower third',['vid_v','vid_h','vid_f','vid_q']],['Lower third e e-mail',['lower','email']],['Exposição e fachada',['bandeirao','bandeirao_p','faixa','estandarte','adesivo','adesivo_f','adesivo_r','parede','curatorial','placa']],['Impressos e publicações',['cartaz','folder','catalogo']],['Papelaria',['cartao','timbrado','cracha']],['Produtos da exposição',['botton','camiseta','canga','bolsa']]];const used=new Set([...GRP.flatMap(g=>g[1]),...MOCKS.map(m=>'mk_'+m.id)]);const rest=Object.keys(PECAS).filter(k=>!used.has(k)&&!['slide','regua','assin_v','assin_h','cartao_v','folder_v','carrossel_p'].includes(k));if(rest.length)GRP.push(['Outras',rest]);
-   return GRP.map(([t,ks])=>`<h3>${t}</h3><div class="seg">${ks.filter(k=>PECAS[k]).map(k=>`<button data-act="peca" data-p="${k}" class="${S.peca===k||({cartao_v:'cartao',folder_v:'folder',carrossel_p:'carrossel'})[S.peca]===k?'on':''}">${PECAS[k][0]}</button>`).join('')}</div>`).join('')})()}
+  ${(()=>{const GRP=[['Nova peça em branco',['branco']],['Importados',[]],['Marca',['logos','reguas']],['Redes sociais',['card','whats','capa','story','carrossel','convite','textao','frase']],['Vídeos · formatos com moldura e lower third',['vid_v','vid_h','vid_f','vid_q']],['Lower third e e-mail',['lower','email']],['Exposição e fachada',['bandeirao','bandeirao_p','faixa','estandarte','adesivo','adesivo_f','adesivo_r','parede','curatorial','placa']],['Impressos e publicações',['cartaz','folder','catalogo']],['Papelaria',['cartao','timbrado','cracha']],['Produtos da exposição',['botton','camiseta','canga','bolsa']]];const used=new Set([...GRP.flatMap(g=>g[1]),...MOCKS.map(m=>'mk_'+m.id)]);const rest=Object.keys(PECAS).filter(k=>!used.has(k)&&!['slide','regua','assin_v','assin_h','cartao_v','folder_v','carrossel_p'].includes(k));if(rest.length)GRP.push(['Outras',rest]);
+   return GRP.map(([t,ks])=>`<h3>${t}</h3><div class="seg">${ks.filter(k=>PECAS[k]).map(k=>`<button data-act="peca" data-p="${k}" class="${S.peca===k||({cartao_v:'cartao',folder_v:'folder',carrossel_p:'carrossel'})[S.peca]===k?'on':''}">${PECAS[k][0]}</button>`).join('')}</div>${t==='Marca'?marcaExtra():t==='Importados'?impExtra():''}`).join('')})()}
   ${S.peca==='carrossel'&&S.car?`<h3>Carrossel · ${S.car.n} telas (máx. 20)</h3><div class="carbox"><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn acc" data-act="caradd">+ Tela no fim</button></div><div class="row" style="flex-wrap:wrap;gap:6px"><label>Tela</label><select id="carat">${S.car.bgs.map((_,i)=>`<option value="${i}">${i+1}</option>`).join('')}</select><button class="btn alt" data-act="carins">Inserir depois</button><button class="btn alt" data-act="cardel">Excluir</button></div><div class="cols">${S.car.bgs.map((c,i)=>col('car.bgs.'+i,c,'Fundo '+(i+1))).join('')}</div><p class="note">As telas formam uma faixa contínua: a foto, as faixas de grafismo e os medalhões atravessam as emendas. Arraste qualquer item de uma tela para outra. Ao inserir, a tela anterior é copiada; ao excluir, os itens daquela tela saem junto. Exportar gera uma imagem por tela (1080×1350).</p></div>`:''}
-  ${(S.peca!=='logos'&&(S.blocks||[]).some(b=>b.role==='marca'))?`<h3>Logotipo desta peça</h3><div class="row"><select data-libsel="1" style="flex:1"><option value="">Logotipo em edição</option>${libLoad().items.map(it=>`<option value="${it.id}"${((BR().lmap||{})[S.peca]===it.id)?' selected':''}>${esc(it.nome)}</option>`).join('')}</select><button class="btn alt" data-act="lib-aba">Ver biblioteca</button></div>`:''}
-  <h3>Marca</h3><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn ${MARCA_ALTA?'alt':'acc'}" data-act="marcacx" data-v="0">Marca em minúsculas</button><button class="btn ${MARCA_ALTA?'acc':'alt'}" data-act="marcacx" data-v="1">MARCA EM MAIÚSCULAS</button></div>
   <div class="row" style="margin-top:14px"><button class="btn acc" data-act="outra">Outra variação</button></div>
   <p class="note">Cada eixo tem paleta, textura e repertório de grafismos próprios: pesquisa (água, percurso), experiência (movimento), pessoas (digital), balsa (rio), obras (marajoara, matéria viva). O template sai com janela transparente para a foto: exporte em PNG com fundo transparente e ponha a foto por trás no Canva. Os textos são de exemplo; troque na aba Textos.</p>
   <h3>Foto</h3><div class="row"><button class="btn alt" data-act="foto">Escolher foto</button><button class="btn alt" data-act="gofoto">Ajustar foto e filtros →</button></div>`}
@@ -5696,6 +5693,85 @@ window.__PR=PR;window.__k=()=>({MODELOS,compose,G,composeItems});window.__app={g
   try{if(KIT_EIXOS.includes(S.eixo)&&KIT_FINAL[S.peca+(S.seed>1?'#'+S.seed:'')]){const mm=S.mem;S=generate(S.eixo,S.peca,S.seed>1?S.seed:1);S.mem=mm;S.dirty={}}}catch(e){}
   idbDel('foto-atual');localStorage.setItem('bnp-kit-rev',KIT_REV)}}catch(e){console.warn('KIT_REV',e)}
  S.forma.larg=S.forma.larg??Math.round(S.frame.esp*1.25);S.frame.camadas=S.frame.camadas||1;S.frame.espac=S.frame.espac??10;S.blocks.forEach((b,i)=>{b.role=b.role||('r'+i);b.lf=b.lf||[];b.ls=b.ls||[];b.ws=b.ws||0;b.peso=b.peso||0});try{const cu=S,mem=cu.mem||{};if(cu.peca!=='branco')mem[cu.eixo+'|'+cu.peca]=snap(cu);if(cu.peca!=='branco'||(cu.blocks&&cu.blocks.length)||(cu.orns&&cu.orns.length))sessaoGuarda(cu);const nv=generate('nenhum','branco',1);nv.mem=mem;nv.dirty={};nv.foto.src=cu.foto.src;S=nv}catch(e){console.error('NOVO PROJETO',e)}S.tab='Arquivo';$('#fmt').value=S.fmt;PROJ_ATUAL=localStorage.getItem('bnp-proj-atual-32')||'';listarProjetos().then(()=>{if(S.tab==='Arquivo')panel()});idbGet('foto-atual').then(async src=>{if(!src&&!S.foto.src&&!S.foto.link){try{const bl=await (await fetch('foto-padrao.jpg',{cache:'no-store'})).blob();src=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(bl)});DEF_FOTO=src}catch(e){}}if(src&&!S.foto.src){S.foto.src=src;S.foto.ar=S.foto.ar||1700/1350;photoFromSrc();render();if(S.tab==='Foto')panel()}});try{photoFromSrc();render();panel()}catch(e){console.error('ESTADO',e);try{localStorage.setItem('oficina-letreiro-v32-quebrado',localStorage.getItem('oficina-letreiro-v32')||'')}catch(_){}S=generate('balsa','card',1);S.mem={};S.dirty={};$('#fmt').value=S.fmt;photoFromSrc();render();panel();setTimeout(()=>toast('A cópia restaurada tinha um erro na peça aberta: abri uma peça nova. Projetos, logotipos e cofre continuam salvos.'),300)}}).then(()=>bootOk()).catch(bootErro);
+/* <<V43>> Marca única · Régua de patrocínio com todas as variações (4:5, banner, 16:9, 9:16, 1:1) · vídeos e stories com régua */
+function marcaExtra(){
+ const lib=(S.peca!=='logos'&&(S.blocks||[]).some(b=>b.role==='marca'))?`<div class="note" style="margin:10px 0 4px;font-weight:600">Logotipo desta peça</div><div class="row"><select data-libsel="1" style="flex:1"><option value="">Logotipo em edição</option>${libLoad().items.map(it=>`<option value="${it.id}"${((BR().lmap||{})[S.peca]===it.id)?' selected':''}>${esc(it.nome)}</option>`).join('')}</select><button class="btn alt" data-act="lib-aba">Ver biblioteca</button></div>`:'';
+ return lib+`<div class="note" style="margin:10px 0 4px;font-weight:600">Nome da exposição na marca</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn ${MARCA_ALTA?'alt':'acc'}" data-act="marcacx" data-v="0">Minúsculas</button><button class="btn ${MARCA_ALTA?'acc':'alt'}" data-act="marcacx" data-v="1">MAIÚSCULAS</button></div>`}
+// ajusta a régua ao formato da prancheta (largura em px; a altura sai da proporção e do teto maxH)
+const RG_FMT={post:null,faixa:null,
+ lower:{dir:'h',s:1700,maxH:620,digital:1},
+ reels:{dir:'v',s:900,maxH:1500,digital:1},
+ quad:{dir:'v',s:860,maxH:900,digital:1}};
+function rgFit(o,fmt){const F=RG_FMT[fmt];if(!o||!F)return;o.s=F.s;o.reg.maxH=F.maxH;o.x=50;o.y=50;
+ if(F.digital)o.reg=JSON.parse(JSON.stringify(o.reg).split('RL_SECULTGO_IMP').join('RL_SECULTGO'));
+ if(fmt==='reels'){const L=(rot,alt,...ids)=>({rot,alt,logos:ids.map(id=>({id}))});
+  o.reg.linhas=[{grupos:[L('PRODUÇÃO:',13,'BALSA')]},{grupos:[L('APOIOS:',11.5,'RL_RUMOS','RL_BALAIO')]},{grupos:[L('',8.5,'RL_FERRAO')]},{grupos:[L('PATROCÍNIO:',7.5,'RL_SECULTGO')]},{grupos:[L('',6,'RL_SNC','RL_ALDIR_H')]},{grupos:[L('',7,'RL_BRASIL')]}];o.reg.gap=7.5}}
+// pega, na régua do eixo, a prancheta do formato pedido
+function rgPick(eixo,fmt){KIT_BUSY++;try{const ru=generate(eixo,'reguas',1),l=(ru.pr&&ru.pr.lista)||[],r=l.find(x=>x.fmt===fmt);return r?JSON.parse(JSON.stringify(r)):null}finally{KIT_BUSY--}}
+// identidade própria de cada eixo nas peças de vídeo: faixas e símbolo do eixo, cores e textura, igual à régua do mesmo formato
+function vidIdent(st,eixo,fmt){const ru=rgPick(eixo,fmt);if(!ru)return;const cl=o=>JSON.parse(JSON.stringify(o)),acc=(EIXO_ID[eixo]&&EIXO_ID[eixo].acc)||'#ff3fa4',dk=(ru.bg&&ru.bg.cores&&ru.bg.cores[0])||'#2a1670',cream='#fff4dc';
+ st.tiras=cl(ru.tiras||[]);let sym=(ru.orns||[]).find(o=>o.m!=='RGUA');if(!sym){const rv=rgPick(eixo,'reels');sym=rv&&(rv.orns||[]).find(o=>o.m!=='RGUA')}
+ if(sym){const q=cl(sym);const P={reels:[84,17,230],post:[85,17,200],quad:[86,18,190],lower:[91,26,180]}[fmt]||[85,17,200];q.x=P[0];q.y=P[1];q.s=P[2];q.frente=true;q.atras=false;st.orns=[q]}else st.orns=[];
+ if(ru.tex){st.tex=cl(ru.tex);st.tex.op=Math.min(+st.tex.op||0.08,0.1)}
+ st.pal=ru.pal;textoLegivel(st,eixo);
+ if(st.frame){st.frame.cores=Object.assign({},st.frame.cores,{c1:cream,c2:acc,c3:acc});st.frame.cores2=Object.assign({},st.frame.cores2,{c1:acc,c2:acc,c3:cream})}
+ if(st.foto){st.foto.ov=Math.max(+st.foto.ov||0,0.18);st.foto.ovgrad=true}}
+// vídeos, stories e capas de Reels ganham a régua do mesmo formato como prancheta final
+{const _v=generate;generate=function(e,p,seed,fmtO){const st=_v.apply(this,arguments);if(KIT_BUSY)return st;if(p==='lower'&&!st.pr){try{textoLegivel(st,e)}catch(x){console.error('v44',x)}return st}if(st.pr||!(/^vid_/.test(p)||p==='story'||p==='capa'))return st;
+  try{const fmt=st.fmt;if(/^vid_/.test(p))vidIdent(st,e,fmt);const ru=rgPick(e,fmt);if(ru){const W=FORMATS[fmt][1];st.ab={nome:'Peça',x:0,y:0,man:true};ru.ab={nome:'Régua de logos',x:W+90,y:0,man:true};ru.peca=st.peca;st.pr={i:0,lista:[PR.limpa(st),ru]}}}catch(x){console.error('v43',x)}
+  return st}}
+PECAS.reguas=['Régua de patrocínio','post'];
+window.__gen43=()=>generate;window.__pecas43=()=>PECAS;
+/* <<V44>> importar PDF (pdf.js incluído, funciona em qualquer hospedagem) · lower third legível com contorno e cor */
+const IMP={lista:[],K:'importados',busy:false,
+ async carrega(){try{const l=await idbGet(this.K);this.lista=Array.isArray(l)?l:[];this.lista.forEach(r=>this.registra(r));if(S&&S.tab==='Criar')panel()}catch(e){}},
+ registra(r){for(const p of r.paginas)G[p.gid]={id:p.gid,n:r.nome+' · página '+p.n,g:'Importados',t:'ornamento',w:p.w,h:p.h,img:p.img,th:p.th||p.img,user:true}},
+ guarda(){return idbPut(this.K,this.lista)},
+ async lib(){if(window.pdfjsLib)return window.pdfjsLib;
+  await new Promise((ok,er)=>{const s=document.createElement('script');s.src='pdfjs/pdf.min.js';s.onload=ok;s.onerror=()=>er(new Error('falta a pasta pdfjs'));document.head.appendChild(s)});
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs/pdf.worker.min.js';return window.pdfjsLib},
+ async le(buf,nome){const lib=await this.lib(),doc=await lib.getDocument({data:new Uint8Array(buf)}).promise,n=Math.min(doc.numPages,40),id='IMP_'+uid(),paginas=[];
+  for(let i=1;i<=n;i++){const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),k=Math.min(150/72,3000/Math.max(v1.width,v1.height)),v=pg.getViewport({scale:k}),c=document.createElement('canvas');c.width=Math.max(1,Math.round(v.width));c.height=Math.max(1,Math.round(v.height));
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;
+   const t=document.createElement('canvas'),tk=200/Math.max(c.width,c.height);t.width=Math.max(1,Math.round(c.width*tk));t.height=Math.max(1,Math.round(c.height*tk));t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+   paginas.push({gid:id+'_'+i,n:i,w:c.width,h:c.height,img:c.toDataURL('image/jpeg',0.9),th:t.toDataURL('image/jpeg',0.7)});pg.cleanup()}
+  const r={id,nome:(nome||'PDF').replace(/\.pdf$/i,''),ts:Date.now(),total:doc.numPages,paginas};this.registra(r);this.lista.unshift(r);await this.guarda();return r},
+ async importa(file){if(this.busy)return;this.busy=true;toast('Lendo “'+file.name+'”…');
+  try{const r=await this.le(await file.arrayBuffer(),file.name);toast('“'+r.nome+'” importado: '+r.paginas.length+' página(s)'+(r.total>r.paginas.length?' (as primeiras '+r.paginas.length+')':''));this.abre(r.id)}
+  catch(e){toast('Não consegui ler esse PDF: '+(e&&e.message||e))}finally{this.busy=false;if(S&&S.tab==='Criar')panel()}},
+ abre(id){const r=this.lista.find(x=>x.id===id);if(!r||!r.paginas.length)return;const p0=r.paginas[0];save(true);
+  FORMATS.livre=['Tamanho livre '+p0.w+'×'+p0.h,p0.w,p0.h];
+  const base=generate(S.eixo||'experiencia','branco',1,'livre'),cl=o=>JSON.parse(JSON.stringify(o));
+  const mk=(p,k)=>{const st=cl({...base,mem:undefined,pr:undefined});st.fmt='livre';st.peca='branco';st.blocks=[];st.tiras=[];st.paineis=undefined;st.sel=null;if(st.foto)st.foto.on=false;if(st.frame){st.frame.on=false;st.frame.off=true}if(st.tex)st.tex.tipo='nenhuma';
+   st.bg={modo:'liso',cores:['#ffffff'],transp:false};const s=Math.round(Math.min(p0.h,p0.w/(p.w/p.h)));
+   st.orns=[{id:uid(),m:p.gid,x:50,y:50,s,r:0,cores:{c1:'#000000',c2:'#000000',c3:'#000000'}}];st.ab={nome:(r.paginas.length>1?'Página '+p.n:r.nome),x:k*(p0.w+90),y:0,man:true};return st};
+  const L=r.paginas.map(mk),first=cl(L[0]);first.mem=base.mem||{};first.dirty={};if(L.length>1)first.pr={i:0,lista:L.map(x=>PR.limpa(x))};
+  S=first;S.tab='Criar';try{$('#fmt').value='livre'}catch(e){}render();panel();toast('“'+r.nome+'” aberto como peça'+(L.length>1?' com '+L.length+' páginas':''))},
+ async apaga(id){const r=this.lista.find(x=>x.id===id);if(!r)return;if(!(await confirma('Apagar este PDF importado?','“'+r.nome+'” sai da lista. Peças que já o usam ficam sem a imagem.','Apagar')))return;
+  this.lista=this.lista.filter(x=>x.id!==id);r.paginas.forEach(p=>delete G[p.gid]);await this.guarda();render();panel()}};
+function impExtra(){return `<div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn acc" data-act="imp-novo" title="Escolhe um PDF no computador; cada página vira uma página da peça">Importar PDF…</button></div>`+
+ (IMP.lista.length?IMP.lista.map(r=>`<div class="card" style="padding:8px;margin-top:8px"><div class="row" style="gap:8px;align-items:center"><img src="${r.paginas[0].th}" alt="" style="width:46px;height:auto;border-radius:3px"><div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.nome)}</b><span style="opacity:.65">${r.paginas.length} página(s)</span></div></div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px"><button class="btn alt" data-act="imp-abrir" data-id="${r.id}">Abrir como peça</button><button class="btn alt" data-act="imp-del" data-id="${r.id}" aria-label="Apagar">✕</button></div></div>`).join(''):`<p class="note">Os PDFs que você importar ficam guardados aqui, neste navegador.</p>`)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="imp-"]');if(!b)return;e.stopPropagation();e.preventDefault();const a=b.dataset.act;
+ if(a==='imp-novo'){const f=document.createElement('input');f.type='file';f.accept='.pdf,application/pdf';f.onchange=()=>{const x=f.files&&f.files[0];if(x)IMP.importa(x)};f.click()}
+ else if(a==='imp-abrir')IMP.abre(b.dataset.id);else if(a==='imp-del')IMP.apaga(b.dataset.id)},true);
+IMP.carrega();
+window.__imp44=IMP;
+// ---- lower third legível sobre vídeo e foto: borda escura grossa em volta da letra (qualquer fonte), sombra colorida e letra clara, sem barra atrás
+{const _l=lineSVG;lineSVG=function(b0,L,x0,base){const r=_l.apply(this,arguments),b=L.b;if(!(b.borda>0))return r;const c=(b.cores&&b.cores.borda)||'#10052a',w=b.size*b.borda;let ex='';
+  if(L.custom){ex=L.items.map(it=>{const sc=it.s||L.s;if(it.web){if(it.ch===' ')return '';return `<text x="${(x0+it.x).toFixed(1)}" y="${base.toFixed(1)}" font-family="${it.fam}" font-weight="${it.w}"${it.it?' font-style="italic"':''} font-size="${(it.sz||b.size).toFixed(1)}" fill="${c}" stroke="${c}" stroke-width="${w.toFixed(2)}" stroke-linejoin="round">${esc(it.ch)}</text>`}
+    const d=it.g.f||it.g.s||it.g.o;return d?`<path transform="translate(${(x0+it.x).toFixed(1)} ${base.toFixed(1)}) scale(${sc})" d="${d}" fill="${c}" stroke="${c}" stroke-width="${(w/sc).toFixed(2)}" stroke-linejoin="round"/>`:''}).join('')}
+  else{const PW=wtOf(b);ex=`<text x="${x0}" y="${base}" font-family="${L.fam}" font-weight="${PW.w}"${PW.it?' font-style="italic"':''} font-size="${b.size.toFixed(1)}" letter-spacing="${b.track}" word-spacing="${b.ws||0}" fill="${c}" stroke="${c}" stroke-width="${w.toFixed(2)}" stroke-linejoin="round">${esc(L.t)}</text>`}
+  return {s:ex+(r.s||''),f:r.f}}}
+const escuro=(h,k)=>{const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||'');if(!m)return '#10052a';return '#'+[1,2,3].map(i=>Math.round(parseInt(m[i],16)*k).toString(16).padStart(2,'0')).join('')};
+function eixoTinta(eixo){const ru=rgPick(eixo,'post'),dk=(ru&&ru.bg&&ru.bg.cores&&ru.bg.cores[0])||'#2a1670';return {dk:escuro(dk,0.32),acc:(EIXO_ID[eixo]&&EIXO_ID[eixo].acc)||'#ff3fa4',cream:'#fff4dc'}}
+function textoLegivel(st,eixo){const {dk,acc,cream}=eixoTinta(eixo),nome=st.blocks.find(b=>b.role==='nome'),fun=st.blocks.find(b=>b.role==='funcao');
+ if(nome){nome.preench=true;nome.contorno=false;nome.sombra=true;nome.borda=0.13;nome.cores=Object.assign({},nome.cores,{letra:cream,borda:dk,sombra:acc,detalhe:acc})}
+ if(fun){fun.preench=true;fun.contorno=false;fun.sombra=false;fun.size=Math.round(fun.size*1.12);fun.borda=0.17;fun.cores=Object.assign({},fun.cores,{letra:cream,borda:dk})}}
+
+
+
+
+
 }
 </script>
 <script id="lib-paper">/*!
